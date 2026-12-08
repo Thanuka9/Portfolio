@@ -1,8 +1,8 @@
 name: Security candidate validation
 on:
-  push:
-    branches: [security-hardening]
-    paths: ['.github/workflows/security-candidate.yml']
+  pull_request:
+    branches: [master]
+    paths: ['.github/workflows/security-candidate.yml', 'package.json', 'package-lock.json']
 permissions:
   contents: read
 jobs:
