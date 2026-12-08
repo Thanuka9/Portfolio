@@ -1,0 +1,33 @@
+name: SEO regression checks
+on:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Check production HTML and search metadata
+        run: |
+          npm run start -- --port 3000 > /tmp/portfolio-seo.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/portfolio-seo.log' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3000/robots.txt >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/seo-smoke.mjs
