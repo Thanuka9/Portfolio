@@ -1,18 +1,11 @@
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata: Metadata = {
-  title: 'Experience',
-  description: 'Professional experience of Thanuka Ellepola, including current work at the Central Bank of Sri Lanka and previous experience in enterprise technology, AI, and digital transformation.',
-  alternates: {
-    canonical: 'https://thanukaellepola.com/en/experience',
-  },
-  openGraph: {
-    title: 'Professional Experience | Thanuka Ellepola',
-    description: 'Career timeline and impact metrics from AI engineering roles in healthcare, enterprise, and data science.',
-    url: 'https://thanukaellepola.com/en/experience',
-  },
+  ...pageMetadata("/experience", "Experience & Technical Expertise", "Professional experience of Thanuka Ellepola in data science, AI engineering, enterprise technology and digital transformation."),
 };
 
-export default function ExperienceLayout({ children }: { children: React.ReactNode }) {
+export default function RouteLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }

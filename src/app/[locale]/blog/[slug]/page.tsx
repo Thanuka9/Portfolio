@@ -1,5 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { pageMetadata, siteUrl } from '@/lib/page-metadata';
+import { BLOG_SLUGS } from '@/lib/public-article-slugs';
 import { ArrowLeft, Calendar, Clock, User, Tag, Sparkles, AlertCircle, Quote, Github } from 'lucide-react';
 import { Link, routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
@@ -1196,37 +1198,41 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = articlesData[slug];
+  const article = BLOG_SLUGS.some(publicSlug => publicSlug === slug) ? articlesData[slug] : undefined;
   if (!article) {
     return {
       title: 'Article Not Found',
+      robots: { index: false, follow: false },
     };
   }
-  return {
-    title: article.title,
-    description: article.summary,
-    alternates: {
-      canonical: `https://thanukaellepola.com/en/blog/${slug}`,
-    },
-    openGraph: {
-      title: article.title,
-      description: article.summary,
-      url: `https://thanukaellepola.com/en/blog/${slug}`,
-      type: 'article',
-    },
-  };
+  return pageMetadata('/blog/' + slug, article.title, article.summary, 'article');
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const article = articlesData[slug];
+  const article = BLOG_SLUGS.some(publicSlug => publicSlug === slug) ? articlesData[slug] : undefined;
 
   if (!article) {
     notFound();
   }
 
+  const url = siteUrl + '/en/blog/' + slug;
+  const datePublished = new Date(article.date + ' UTC');
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'BlogPosting', '@id': url + '#article', headline: article.title, description: article.summary, url, mainEntityOfPage: url, author: { '@id': siteUrl + '/en#person' }, publisher: { '@id': siteUrl + '/en#person' }, inLanguage: 'en', ...(Number.isNaN(datePublished.getTime()) ? {} : { datePublished: datePublished.toISOString().slice(0, 10) }) },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/en' },
+        { '@type': 'ListItem', position: 2, name: 'Articles & Insights', item: siteUrl + '/en/blog' },
+        { '@type': 'ListItem', position: 3, name: article.title, item: url },
+      ] },
+    ],
+  };
+
   return (
     <div className="max-w-4xl mx-auto py-24 px-6 lg:px-8 animate-reveal">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       {/* Back Button */}
       <Link href="/blog" className="inline-flex items-center gap-2 text-primary hover:underline mb-12 font-bold group">
         <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
@@ -1358,7 +1364,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
 // Generate static params for optimal statically generated pages in Next.js
 export async function generateStaticParams() {
-  const slugs = Object.keys(articlesData);
+  const slugs = BLOG_SLUGS.filter(slug => Boolean(articlesData[slug]));
   const params: Array<{ locale: string; slug: string }> = [];
 
   routing.locales.forEach(locale => {

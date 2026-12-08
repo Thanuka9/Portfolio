@@ -1,17 +1,12 @@
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Privacy policy and data protection terms for thanukaellepola.com — how your information is collected, used, and protected.',
-  robots: {
-    index: false,
-    follow: false,
-  },
-  alternates: {
-    canonical: 'https://thanukaellepola.com/en/privacy',
-  },
+  ...pageMetadata("/privacy", "Privacy Policy", "How personal information is collected, used and protected on Thanuka Ellepola’s portfolio."),
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
-export default function PrivacyLayout({ children }: { children: React.ReactNode }) {
+export default function RouteLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
