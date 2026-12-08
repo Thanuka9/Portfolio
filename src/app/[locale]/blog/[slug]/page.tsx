@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { pageMetadata, siteUrl } from '@/lib/page-metadata';
+import { BLOG_SLUGS } from '@/lib/public-article-slugs';
 import { ArrowLeft, Calendar, Clock, User, Tag, Sparkles, AlertCircle, Quote, Github } from 'lucide-react';
 import { Link, routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
@@ -1197,10 +1198,11 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = articlesData[slug];
+  const article = BLOG_SLUGS.some(publicSlug => publicSlug === slug) ? articlesData[slug] : undefined;
   if (!article) {
     return {
       title: 'Article Not Found',
+      robots: { index: false, follow: false },
     };
   }
   return pageMetadata('/blog/' + slug, article.title, article.summary, 'article');
@@ -1208,7 +1210,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const article = articlesData[slug];
+  const article = BLOG_SLUGS.some(publicSlug => publicSlug === slug) ? articlesData[slug] : undefined;
 
   if (!article) {
     notFound();
@@ -1362,7 +1364,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
 // Generate static params for optimal statically generated pages in Next.js
 export async function generateStaticParams() {
-  const slugs = Object.keys(articlesData);
+  const slugs = BLOG_SLUGS.filter(slug => Boolean(articlesData[slug]));
   const params: Array<{ locale: string; slug: string }> = [];
 
   routing.locales.forEach(locale => {
