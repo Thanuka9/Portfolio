@@ -1,18 +1,11 @@
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata: Metadata = {
-  title: 'Education',
-  description: 'Academic background of Thanuka Ellepola — University of Colombo, certifications in AI, machine learning, cloud architecture, and data science.',
-  alternates: {
-    canonical: 'https://thanukaellepola.com/en/education',
-  },
-  openGraph: {
-    title: 'Education & Certifications | Thanuka Ellepola',
-    description: 'Academic foundation and professional certifications in AI engineering, data science, and enterprise technology.',
-    url: 'https://thanukaellepola.com/en/education',
-  },
+  ...pageMetadata("/education", "Education & Academic Background", "Academic background and technical education of Thanuka Ellepola in data science and engineering."),
 };
 
-export default function EducationLayout({ children }: { children: React.ReactNode }) {
+export default function RouteLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
