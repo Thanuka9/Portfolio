@@ -1,18 +1,11 @@
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata: Metadata = {
-  title: 'Projects',
-  description: 'Case studies and project portfolio: AI job-hunting agents, healthcare predictive models, RCM automation systems, voice AI assistants, and enterprise software platforms.',
-  alternates: {
-    canonical: 'https://thanukaellepola.com/en/projects',
-  },
-  openGraph: {
-    title: 'Projects & Case Studies | Thanuka Ellepola',
-    description: 'Explore 15+ real-world AI and data engineering projects with measurable business impact.',
-    url: 'https://thanukaellepola.com/en/projects',
-  },
+  ...pageMetadata("/projects", "AI & Data Science Projects", "Case studies in autonomous AI agents, predictive analytics, healthcare RCM automation, voice AI and enterprise software."),
 };
 
-export default function ProjectsLayout({ children }: { children: React.ReactNode }) {
+export default function RouteLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
