@@ -1,18 +1,11 @@
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata: Metadata = {
-  title: 'Services',
-  description: 'Expert AI engineering and full-stack services: autonomous agent systems, RAG pipelines, predictive analytics, healthcare RCM automation, and enterprise architecture design.',
-  alternates: {
-    canonical: 'https://thanukaellepola.com/en/services',
-  },
-  openGraph: {
-    title: 'Services | Thanuka Ellepola — AI & Full-Stack Engineering',
-    description: 'AI systems, data intelligence, enterprise engineering, and technical consulting services by Thanuka Ellepola.',
-    url: 'https://thanukaellepola.com/en/services',
-  },
+  ...pageMetadata("/services", "AI Engineering & Consulting Services", "AI engineering and full-stack services: autonomous agents, RAG pipelines, predictive analytics and enterprise architecture."),
 };
 
-export default function ServicesLayout({ children }: { children: React.ReactNode }) {
+export default function RouteLayout({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
