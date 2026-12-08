@@ -50,16 +50,20 @@ const personSchema = {
     '@type': 'Person',
     '@id': 'https://thanukaellepola.com/en#person',
     name: 'Thanuka Ellepola',
+    alternateName: 'Thanuka',
+    givenName: 'Thanuka',
+    familyName: 'Ellepola',
+    image: 'https://thanukaellepola.com/Profile.png',
     description: 'AI architect and full-stack developer with experience building autonomous agent architectures, predictive systems, and scalable enterprise software. Currently working at the Central Bank of Sri Lanka.',
     url: 'https://thanukaellepola.com/en',
-    jobTitle: 'AI Architect | Full-Stack Developer',
+    jobTitle: 'Data Scientist',
     worksFor: [
       {
         '@type': 'Organization',
         name: 'Central Bank of Sri Lanka',
       },
     ],
-    alumniOf: 'University of Colombo',
+    alumniOf: { '@type': 'EducationalOrganization', name: 'University of Colombo' },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Colombo',
@@ -75,7 +79,8 @@ const personSchema = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Thanuka Ellepola | AI Architect & Full-Stack solutions',
+  name: 'Thanuka Ellepola',
+  alternateName: 'Thanuka',
   url: 'https://thanukaellepola.com/en',
   '@id': 'https://thanukaellepola.com/en#website',
   inLanguage: 'en',
