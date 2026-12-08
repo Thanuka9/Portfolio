@@ -1221,7 +1221,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'BlogPosting', '@id': url + '#article', headline: article.title, description: article.summary, url, mainEntityOfPage: url, author: { '@id': siteUrl + '/en#person' }, publisher: { '@id': siteUrl + '/en#person' }, inLanguage: 'en', ...(Number.isNaN(datePublished.getTime()) ? {} : { datePublished: datePublished.toISOString().slice(0, 10) }) },
+      { '@type': 'BlogPosting', '@id': url + '#article', headline: article.title, description: article.summary, url, mainEntityOfPage: url, author: { '@type': 'Person', '@id': siteUrl + '/en#person', name: 'Thanuka Ellepola', url: siteUrl + '/en/about' }, publisher: { '@id': siteUrl + '/en#person' }, inLanguage: 'en', ...(Number.isNaN(datePublished.getTime()) ? {} : { datePublished: datePublished.toISOString().slice(0, 10) }) },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/en' },
         { '@type': 'ListItem', position: 2, name: 'Articles & Insights', item: siteUrl + '/en/blog' },
@@ -1269,10 +1269,10 @@ export default async function BlogPostPage({ params }: PageProps) {
           </p>
 
           <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-primary/5 text-sm font-bold text-muted-foreground/80">
-            <span className="flex items-center gap-2">
-              <User size={16} className="text-primary" />
+            <Link href="/about" rel="author" className="flex items-center gap-2 hover:text-primary hover:underline">
+              <User size={16} className="text-primary" aria-hidden="true" />
               Thanuka Ellepola
-            </span>
+            </Link>
             <span className="flex items-center gap-2">
               <Calendar size={16} className="text-primary" />
               {article.date}

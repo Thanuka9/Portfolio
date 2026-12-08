@@ -1,0 +1,33 @@
+name: Live portfolio SEO verification
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'src/app/**'
+      - 'src/components/**'
+      - 'src/lib/**'
+      - 'messages/**'
+      - 'scripts/seo-smoke.mjs'
+      - 'package*.json'
+      - '.github/workflows/live-seo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify deployed public HTML after server rollout
+        run: |
+          for i in $(seq 1 15); do
+            if SEO_TEST_ORIGIN=https://thanukaellepola.com node scripts/seo-smoke.mjs; then exit 0; fi
+            sleep 20
+          done
+          exit 1

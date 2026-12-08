@@ -44,6 +44,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {[
                 { label: 'Overview', href: '/' },
+                { label: 'About Thanuka Ellepola', href: '/about' },
                 { label: 'Professional Impact', href: '/experience' },
                 { label: 'Case Studies', href: '/projects' },
                 { label: 'Skills & Expertise', href: '/skills' },

@@ -8,7 +8,8 @@
     "contact": "Strategic Inquiry",
     "labs": "AI Labs (Simulations)",
     "blog": "Articles & Insights",
-    "skills": "Skills & Expertise"
+    "skills": "Skills & Expertise",
+    "about": "About Thanuka"
   },
   "Sidebar": {
     "title": "Thanuka Ellepola.",
@@ -20,15 +21,15 @@
   },
   "Hero": {
     "available": "Available for Strategic AI & Engineering Projects",
-    "title": "Architecting",
-    "subtitle": "Enterprise Intelligence.",
+    "title": "Thanuka Ellepola.",
+    "subtitle": "Architecting Enterprise Intelligence.",
     "roles": {
       "arch": "AI Engineer",
       "ds": "Data Scientist",
       "eng": "Full Stack Dev",
       "sol": "AI Architect"
     },
-    "description": "Engineering high-performance intelligence for complex enterprise ecosystems. I bridge the gap between cutting-edge AI research and mission-critical production systems.",
+    "description": "I’m Thanuka Ellepola, an AI engineer, data scientist and full-stack developer based in Sri Lanka. I build practical AI systems, predictive analytics and enterprise software.",
     "ctaBook": "Book a Strategy Call",
     "ctaView": "View Case Studies"
   },

@@ -21,8 +21,9 @@ assert.match(robots,/Disallow:\s*\/private\//i);
 const xml=await get('/sitemap.xml');
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(urls).size,urls.length,'Duplicate sitemap entries');
-assert.ok(urls.length>=21,'Expected at least 21 public pages and articles');
+assert.ok(urls.length>=22,'Expected at least 22 public pages and articles');
 assert.ok(!urls.some(u=>u.endsWith('/privacy')),'Noindex page in sitemap');
+assert.ok(urls.includes(canonicalOrigin+'/en/about'),'Biography missing from sitemap');
 const titles = new Set();
 for(const url of urls){
   assert.ok(url.startsWith(canonicalOrigin+'/en'),'Unexpected sitemap origin or locale');
@@ -42,7 +43,19 @@ for(const url of urls){
   assert.ok(main && /<h1\b/i.test(main),path+' no server-rendered main heading');
   assert.ok(main.replace(/<[^>]*>/g,'').trim().length>100,path+' lacks real server-rendered text');
   for(const m of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) JSON.parse(m[1]);
-  if(path.startsWith('/en/blog/')) assert.match(html,/"@type":"BlogPosting"/,path+' lacks article structured data');
+  if(path==='/en'){
+    assert.match(main,/<h1\b[^>]*>[\s\S]*?Thanuka Ellepola[\s\S]*?<\/h1>/i,'Homepage name not present in main heading');
+    assert.match(html,/"alternateName":"Thanuka"/,'Missing short-name entity alias');
+    assert.match(markup,/href="\/en\/about"/,'Homepage does not link to biography');
+  }
+  if(path==='/en/about'){
+    assert.match(main,/<h1\b[^>]*>About Thanuka Ellepola<\/h1>/i,'Biography heading missing');
+    assert.match(html,/"@type":"AboutPage"/,'Biography lacks structured data');
+  }
+  if(path.startsWith('/en/blog/')){
+    assert.match(html,/"@type":"BlogPosting"/,path+' lacks article structured data');
+    assert.ok(tags(markup,'a').some(t=>attr(t,'rel')==='author'&&attr(t,'href')==='/en/about'),path+' missing visible author biography link');
+  }
   console.log('PASS',path);
 }
 for(const agent of agents){

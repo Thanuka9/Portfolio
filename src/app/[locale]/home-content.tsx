@@ -101,10 +101,10 @@ export default function HomePage() {
           
           <div className="space-y-8 w-full">
             <motion.h1 
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="text-4xl md:text-6xl lg:text-8xl font-black font-headline tracking-tighter leading-[0.85] text-center"
+              className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-black font-headline tracking-tighter leading-[0.95] text-center"
             >
               <span className="text-gradient block">{tH('title')}</span>
               <span className="text-foreground block relative inline-block mx-auto text-3xl md:text-5xl lg:text-6xl mt-4">
@@ -137,6 +137,7 @@ export default function HomePage() {
               <p className="text-base lg:text-lg text-muted-foreground/80 max-w-3xl leading-relaxed font-medium mx-auto">
                 {tH('description')}
               </p>
+              <Link href="/about" className="text-primary font-bold hover:underline underline-offset-4">About Thanuka Ellepola <ArrowRight size={16} className="inline-block ml-1" aria-hidden="true" /></Link>
             </motion.div>
           </div>
 

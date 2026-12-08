@@ -5,7 +5,7 @@ import React from 'react';
 import { Link, usePathname } from '@/i18n/routing';
 import Image from 'next/image';
 // Pathname is now handled by next-intl
-import { Home, Briefcase, Code, GraduationCap, Mail, Phone, Sparkles, Github, Linkedin, MapPin, BrainCircuit, BookOpen, Cpu } from 'lucide-react';
+import { Home, Briefcase, Code, GraduationCap, Mail, Phone, Sparkles, Github, Linkedin, MapPin, BrainCircuit, BookOpen, Cpu, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -32,6 +32,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
 
   const navItems = [
     { href: '/', label: tNav('overview'), icon: Home },
+    { href: '/about', label: tNav('about'), icon: UserRound },
     { href: '/experience', label: tNav('experience'), icon: Briefcase },
     { href: '/projects', label: tNav('projects'), icon: Code },
     { href: '/skills', label: tNav('skills'), icon: Cpu },
@@ -84,9 +85,9 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
                   </div>
                   
                   <div className="space-y-4">
-                    <h1 className="text-3xl font-black font-headline tracking-tighter text-foreground group-hover:text-primary transition-colors leading-[0.9]">
+                    <p className="text-3xl font-black font-headline tracking-tighter text-foreground group-hover:text-primary transition-colors leading-[0.9]">
                       {tSide('title')}
-                    </h1>
+                    </p>
                     <p className="font-bold uppercase tracking-[0.1em] text-muted-foreground leading-tight text-[12px]">
                       {tSide('role')}
                     </p>

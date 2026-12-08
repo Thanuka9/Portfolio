@@ -11,7 +11,7 @@ export function pageMetadata(path: string, title: string, description: string, t
     alternates: { canonical: url },
     openGraph: {
       title: fullTitle, description, url, type,
-      siteName: 'Thanuka Ellepola Portfolio',
+      siteName: 'Thanuka Ellepola',
       locale: 'en_US',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Thanuka Ellepola Portfolio' }],
     },
