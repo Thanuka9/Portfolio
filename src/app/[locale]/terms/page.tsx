@@ -14,7 +14,7 @@ export default function TermsPage() {
     {
       icon: FileText,
       title: "Permitted Use",
-      content: `This Website is provided for informational and professional networking purposes only. You may browse, read, and share content from this Website for personal and non-commercial use. You may not reproduce, distribute, modify, or republish any content without prior written permission from Thanuka Ellepola. Automated scraping, crawling beyond standard search-engine indexing, or any form of data harvesting is strictly prohibited.`,
+      content: `This Website is provided for informational and professional networking purposes only. You may browse, read, and share content from this Website for personal and non-commercial use. You may not reproduce, distribute, modify, or republish any content without prior written permission from Thanuka Ellepola. Standard search-engine indexing, including AI-assisted search indexing of public pages as permitted by robots.txt, is allowed. Other automated scraping, crawling beyond indexing, or data harvesting is prohibited.`,
     },
     {
       icon: Copyright,
