@@ -16,20 +16,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Baseline production and full dependency audits
+      - name: Audit committed dependency lockfile
         run: |
-          npm audit --omit=dev --json > /tmp/before-prod.json || true
-          npm audit --json > /tmp/before-all.json || true
-          node -e 'for (const p of ["prod","all"]) {const a=require("/tmp/before-"+p+".json"); if(!a.metadata) throw Error("Audit failed"); console.log("BASELINE_"+p,JSON.stringify(a.metadata.vulnerabilities));}'
-      - name: Resolve compatible security upgrades without force
-        run: |
-          npm install --package-lock-only --ignore-scripts --save-exact next@15
-          npm audit fix --package-lock-only --ignore-scripts --json > /tmp/fix.json || true
-          npm audit --omit=dev --json > /tmp/after-prod.json || true
-          npm audit --json > /tmp/after-all.json || true
-          node -e 'for (const p of ["prod","all"]) {const a=require("/tmp/after-"+p+".json"); if(!a.metadata) throw Error("Audit failed"); console.log("AFTER_"+p,JSON.stringify(a.metadata.vulnerabilities)); for(const [name,v] of Object.entries(a.vulnerabilities||{})) console.log("FINDING_"+p,JSON.stringify({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via.map(x=>typeof x==="string"?x:{title:x.title,url:x.url,range:x.range})}));}'
-          git diff --stat
-          git diff -- package.json
+          npm audit --omit=dev --json > /tmp/prod.json || true
+          npm audit --json > /tmp/all.json || true
+          node -e 'for (const p of ["prod","all"]) {const a=require("/tmp/"+p+".json"); if(!a.metadata) throw Error("Audit failed"); console.log("AUDIT_"+p,JSON.stringify(a.metadata.vulnerabilities)); if(a.metadata.vulnerabilities.critical>0) throw Error("Critical vulnerabilities remain");}'
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
@@ -44,9 +35,8 @@ jobs:
           done
           node scripts/seo-smoke.mjs
           env -u GOOGLE_API_KEY node scripts/chat-security-smoke.mjs
-      - name: Return exact tested dependency manifests
-        run: |
-          node -e 'const fs=require("fs"); for(const p of ["package.json","package-lock.json"]){const data=JSON.stringify(JSON.parse(fs.readFileSync(p,"utf8"))); for(let i=0;i<data.length;i+=4000) console.log("MANIFEST "+p+" "+i+" "+JSON.stringify(data.slice(i,i+4000))); console.log("MANIFEST_END "+p+" "+data.length);}'
+      - name: Ensure dependency manifests did not change during testing
+        run: git diff --exit-code -- package.json package-lock.json
   live-seo:
     runs-on: ubuntu-latest
     timeout-minutes: 5
