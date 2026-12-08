@@ -3,8 +3,8 @@ import HomeContent from './home-content';
 import { pageMetadata, siteUrl } from '@/lib/page-metadata';
 
 export const metadata: Metadata = {
-  ...pageMetadata('', 'AI Architect, Data Scientist & Full-Stack Engineer in Sri Lanka', 'Thanuka Ellepola builds AI systems, predictive analytics, and enterprise software in Sri Lanka. Explore professional experience, projects and technical articles.'),
-  title: { absolute: 'Thanuka Ellepola | AI Architect, Data Scientist & Full-Stack Engineer in Sri Lanka' },
+  ...pageMetadata('', 'Official Portfolio – AI Engineer & Data Scientist', 'Official portfolio of Thanuka Ellepola (Thanuka), an AI engineer, data scientist and full-stack developer in Sri Lanka. Explore projects, professional experience and technical articles.'),
+  title: { absolute: 'Thanuka Ellepola | Official Portfolio – AI Engineer & Data Scientist' },
 };
 
 export default function HomePage() {
@@ -13,7 +13,9 @@ export default function HomePage() {
     '@type': 'ProfilePage',
     '@id': siteUrl + '/en#profile',
     url: siteUrl + '/en',
+    name: 'Thanuka Ellepola – Official Portfolio',
     mainEntity: { '@id': siteUrl + '/en#person' },
+    isPartOf: { '@id': siteUrl + '/en#website' },
     inLanguage: 'en',
   };
   return <>
