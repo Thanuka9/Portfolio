@@ -20,9 +20,7 @@ export const metadata: Metadata = {
   verification: {
     google: 'ZQtbsNwZsL_u6jqqqC2oep-_N2sU-5RJ8IxgWrspGOI',
   },
-  alternates: {
-    canonical: 'https://thanukaellepola.com/en',
-  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
   openGraph: {
     title: 'Thanuka Ellepola | AI Architect & Full-Stack Solutions',
     description: 'Specialized AI Engineering and Full-Stack development for modern enterprises.',
@@ -47,13 +45,10 @@ export const metadata: Metadata = {
   }
 };
 
-const profilePageSchema = {
+const personSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  dateCreated: '2023-10-01T12:00:00-05:00',
-  dateModified: '2026-08-28T12:00:00+05:30',
-  mainEntity: {
     '@type': 'Person',
+    '@id': 'https://thanukaellepola.com/en#person',
     name: 'Thanuka Ellepola',
     description: 'AI architect and full-stack developer with experience building autonomous agent architectures, predictive systems, and scalable enterprise software. Currently working at the Central Bank of Sri Lanka.',
     url: 'https://thanukaellepola.com/en',
@@ -75,7 +70,6 @@ const profilePageSchema = {
       'https://github.com/Thanuka9',
     ],
     knowsAbout: ["AI Engineering", "Generative AI", "Data Science", "Full Stack Development", "Predictive Analytics", "Healthcare Analytics", "Revenue Cycle Management", "Autonomous Agents", "Model Context Protocol", "Cloud Architecture"]
-  }
 };
 
 const websiteSchema = {
@@ -83,73 +77,11 @@ const websiteSchema = {
   '@type': 'WebSite',
   name: 'Thanuka Ellepola | AI Architect & Full-Stack solutions',
   url: 'https://thanukaellepola.com/en',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: 'https://thanukaellepola.com/en/blog?q={search_term_string}',
-    'query-input': 'required name=search_term_string'
-  }
+  '@id': 'https://thanukaellepola.com/en#website',
+  inLanguage: 'en',
+  publisher: { '@id': 'https://thanukaellepola.com/en#person' },
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Overview',
-      item: 'https://thanukaellepola.com/en'
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Professional Impact',
-      item: 'https://thanukaellepola.com/en/experience'
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Case Studies',
-      item: 'https://thanukaellepola.com/en/projects'
-    },
-    {
-      '@type': 'ListItem',
-      position: 4,
-      name: 'Skills & Expertise',
-      item: 'https://thanukaellepola.com/en/skills'
-    },
-    {
-      '@type': 'ListItem',
-      position: 5,
-      name: 'Services & Strategic Value',
-      item: 'https://thanukaellepola.com/en/services'
-    },
-    {
-      '@type': 'ListItem',
-      position: 6,
-      name: 'AI Labs (Simulations)',
-      item: 'https://thanukaellepola.com/en/labs'
-    },
-    {
-      '@type': 'ListItem',
-      position: 7,
-      name: 'Articles & Insights',
-      item: 'https://thanukaellepola.com/en/blog'
-    },
-    {
-      '@type': 'ListItem',
-      position: 8,
-      name: 'Academic Foundation',
-      item: 'https://thanukaellepola.com/en/education'
-    },
-    {
-      '@type': 'ListItem',
-      position: 9,
-      name: 'Strategic Inquiry',
-      item: 'https://thanukaellepola.com/en/contact'
-    }
-  ]
-};
 
 
 
@@ -163,6 +95,10 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export default async function RootLayout({
   children,
@@ -185,17 +121,14 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${inter.variable} ${outfit.variable}`} suppressHydrationWarning>
       <head>
+        <noscript><style>{'main [style*="opacity:0"], main [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; } main .animate-reveal { animation: none !important; opacity: 1 !important; transform: none !important; }'}</style></noscript>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, '\\u003c') }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, '\\u003c') }}
         />
       </head>
       <body className="font-sans antialiased selection:bg-primary/20 bg-background text-foreground min-h-screen relative overflow-x-hidden">
