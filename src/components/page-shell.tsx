@@ -49,7 +49,7 @@ export const PageShell = ({ children }: { children: React.ReactNode }) => {
             <main id="main-content" className="flex-grow flex flex-col items-center justify-center p-6 lg:p-12 xl:p-20 relative">
               <div className="w-full max-w-5xl flex flex-col min-h-full mx-auto">
                 <div className="flex-grow">
-                  <AnimatePresence mode="wait">
+                  <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={pathname}
                       initial={{ opacity: 0, y: 10 }}
