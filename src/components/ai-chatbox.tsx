@@ -305,7 +305,7 @@ export function AIChatbox() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: chatHistoryRef.current }),
+        body: JSON.stringify({ messages: chatHistoryRef.current.slice(-21) }),
       });
 
       if (!res.ok) throw new Error(`API ${res.status}`);
