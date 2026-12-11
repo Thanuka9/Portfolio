@@ -13,11 +13,11 @@ export const metadata: Metadata = pageMetadata(
 export default function AboutPage() {
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'AboutPage',
+    '@type': 'ProfilePage',
     '@id': siteUrl + '/en/about#page',
     url: siteUrl + '/en/about',
     name: 'About Thanuka Ellepola',
-    about: { '@id': siteUrl + '/en#person' },
+    mainEntity: { '@id': siteUrl + '/en#person' },
     isPartOf: { '@id': siteUrl + '/en#website' },
     inLanguage: 'en',
   };
