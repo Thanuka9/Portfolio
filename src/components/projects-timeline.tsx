@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { Github, Target, FlaskConical, TrendingUp, Quote, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/routing";
 
 export function ProjectsTimeline({
   title,
@@ -126,6 +127,11 @@ export function ProjectsTimeline({
                 </div>
 
                 <div className="flex flex-wrap gap-4 pt-4">
+                    {project.slug && (
+                      <Button variant="outline" asChild className="rounded-2xl font-bold">
+                        <Link href={`/projects/${project.slug}`}>Read full case study</Link>
+                      </Button>
+                    )}
                     {project.demo && (
                         <Button variant="outline" size="lg" asChild className="rounded-2xl border-primary/20 hover:bg-primary/10 font-bold h-14 px-8 group/btn">
                             <a href={project.demo} target="_blank" rel="noopener noreferrer">
