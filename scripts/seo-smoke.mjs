@@ -14,6 +14,9 @@ function attr(tag, key) {
 function tags(html, name) {
   return [...html.matchAll(new RegExp('<'+name+'\\b[^>]*>','gi'))].map(x=>x[0]);
 }
+const root = await fetch(origin + '/', {redirect:'manual'});
+assert.ok([301,308].includes(root.status),'Root should redirect permanently to the canonical homepage');
+assert.equal(new URL(root.headers.get('location'),origin).pathname,'/en','Root canonical redirect mismatch');
 const robots = await get('/robots.txt');
 for(const agent of agents) assert.ok(robots.includes('User-Agent: '+agent), 'Missing explicit crawler rule: '+agent);
 assert.match(robots,/Sitemap:\s*https:\/\/thanukaellepola\.com\/sitemap\.xml/i);
@@ -83,6 +86,9 @@ for(const url of urls){
   }
   if(path.startsWith('/en/blog/')){
     assert.match(html,/"@type":"BlogPosting"/,path+' lacks article structured data');
+    if(!path.endsWith('/monday-com-graphql-data-auditor')) {
+      assert.ok(tags(main,'a').some(t=>expertisePaths.includes(attr(t,'href'))),path+' lacks related expertise link');
+    }
     assert.ok(tags(markup,'a').some(t=>attr(t,'rel')==='author'&&attr(t,'href')==='/en/about'),path+' missing visible author biography link');
   }
   console.log('PASS',path);
