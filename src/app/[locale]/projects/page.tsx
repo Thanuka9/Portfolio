@@ -10,6 +10,7 @@ export default function ProjectsPage() {
 
   const projectsList = [
     {
+      slug: 'ai-job-hunter',
       title: t('p1.title'),
       role: t('p1.role'),
       summary: t('p1.summary'),
@@ -22,6 +23,7 @@ export default function ProjectsPage() {
       icon: Bot
     },
     {
+      slug: 'healthcare-payment-forecasting',
       title: t('p2.title'),
       role: t('p2.role'),
       summary: t('p2.summary'),
@@ -32,6 +34,7 @@ export default function ProjectsPage() {
       icon: LineChart
     },
     {
+      slug: 'revops-ai',
       title: t('p3.title'),
       role: t('p3.role'),
       summary: t('p3.summary'),
@@ -39,10 +42,11 @@ export default function ProjectsPage() {
       solution: t('p3.solution'),
       impact: t('p3.impact'),
       tags: ["FastAPI", "React", "Scikit-learn", "Docker", "GCP", "Agentic AI"],
-      github: "https://github.com/Thanuka9",
+      github: "https://github.com/Thanuka9/RevOPs-AI",
       icon: Zap
     },
     {
+      slug: 'trainiq',
       title: t('p4.title'),
       role: t('p4.role'),
       summary: t('p4.summary'),
@@ -54,6 +58,7 @@ export default function ProjectsPage() {
       icon: Server
     },
     {
+      slug: 'careerforge-ai',
       title: t('p5.title'),
       role: t('p5.role'),
       summary: t('p5.summary'),
@@ -64,6 +69,7 @@ export default function ProjectsPage() {
       icon: BrainCircuit
     },
     {
+      slug: 'reviewradar-ai',
       title: t('p6.title'),
       role: t('p6.role'),
       summary: t('p6.summary'),
@@ -71,9 +77,11 @@ export default function ProjectsPage() {
       solution: t('p6.solution'),
       impact: t('p6.impact'),
       tags: ["Python", "XGBoost", "PostgreSQL", "ETL", "Sentiment Analysis"],
+      github: "https://github.com/Thanuka9/reviewradar_ai",
       icon: Search
     },
     {
+      slug: 'codex',
       title: t('p7.title'),
       role: t('p7.role'),
       summary: t('p7.summary'),
@@ -84,6 +92,7 @@ export default function ProjectsPage() {
       icon: Code
     },
     {
+      slug: 'disaster-management-system',
       title: t('p8.title'),
       role: t('p8.role'),
       summary: t('p8.summary'),
@@ -94,6 +103,7 @@ export default function ProjectsPage() {
       icon: Globe
     },
     {
+      slug: 'financial-forecast-modeling',
       title: t('p9.title'),
       role: t('p9.role'),
       summary: t('p9.summary'),
@@ -104,6 +114,7 @@ export default function ProjectsPage() {
       icon: BarChart3
     },
     {
+      slug: 'kapruka-flow-ai',
       title: t('p10.title'),
       role: t('p10.role'),
       summary: t('p10.summary'),
@@ -116,6 +127,7 @@ export default function ProjectsPage() {
       icon: ShoppingBag
     },
     {
+      slug: 'sustainable-vision',
       title: t('p11.title'),
       role: t('p11.role'),
       summary: t('p11.summary'),
