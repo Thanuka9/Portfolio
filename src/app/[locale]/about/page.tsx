@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ArrowRight, Github, Linkedin } from 'lucide-react';
 import { Link } from '@/i18n/routing';
+import { ExpertiseLinks } from '@/components/expertise-page';
 import { pageMetadata, siteUrl } from '@/lib/page-metadata';
 
 export const metadata: Metadata = pageMetadata(
@@ -57,6 +58,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+      <ExpertiseLinks />
     </div>
   );
 }
