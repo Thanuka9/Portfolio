@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
       // Effective only when these legacy hosts reach this deployment.
       ...['thanukaellepola.careers', 'www.thanukaellepola.careers'].map((host) => ({
         source: '/:path*',
-        has: [{ type: 'host' as const, value: host.replace(/\./g, '\\\\.') }],
+        has: [{ type: 'host' as const, value: host.split('.').join('[.]') }],
         destination: 'https://thanukaellepola.com/:path*',
         permanent: true,
       })),
