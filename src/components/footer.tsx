@@ -101,8 +101,8 @@ export default function Footer() {
               <Sparkles size={14} /> Built for Impact
             </div>
             <div className="flex gap-4">
-               <a href="https://github.com/Thanuka9" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-all hover:scale-110"><Github size={20}/></a>
-               <a href="mailto:thanuka.ellepola@gmail.com" className="text-muted-foreground hover:text-primary transition-all hover:scale-110"><Mail size={20}/></a>
+               <a href="https://github.com/Thanuka9" aria-label="Thanuka Ellepola on GitHub" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-all hover:scale-110"><Github size={20}/></a>
+               <a href="mailto:thanuka.ellepola@gmail.com" aria-label="Email Thanuka Ellepola" className="text-muted-foreground hover:text-primary transition-all hover:scale-110"><Mail size={20}/></a>
             </div>
           </div>
         </div>

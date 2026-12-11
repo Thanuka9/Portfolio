@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/routing';
 import { pageMetadata, siteUrl } from '@/lib/page-metadata';
 import { PUBLIC_PROJECTS } from '@/lib/public-projects';
+import { EXPERTISE } from '@/lib/public-expertise';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -73,6 +74,12 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
         </section>
       </div>
+      {EXPERTISE.some(role => role.projects.some(ref => ref.slug === project.slug)) && (
+        <section className="space-y-4">
+          <h2 className="text-2xl font-black font-headline">Related professional expertise</h2>
+          <ul className="flex flex-wrap gap-4">{EXPERTISE.filter(role => role.projects.some(ref => ref.slug === project.slug)).map(role => <li key={role.slug}><Link href={'/' + role.slug} className="text-primary font-bold hover:underline">{role.label}</Link></li>)}</ul>
+        </section>
+      )}
       <section className="space-y-4">
         <h2 className="text-2xl font-black font-headline">Explore other projects</h2>
         <ul className="grid gap-3 md:grid-cols-2">{related.map((item) => <li key={item.slug}><Link className="block glass-panel rounded-xl p-4 hover:text-primary" href={'/projects/' + item.slug}>{t(item.key + '.title')}</Link></li>)}</ul>

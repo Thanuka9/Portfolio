@@ -26,6 +26,8 @@ assert.ok(!urls.some(u=>u.endsWith('/privacy')),'Noindex page in sitemap');
 assert.ok(urls.includes(canonicalOrigin+'/en/about'),'Biography missing from sitemap');
 const projectUrls = urls.filter(u=>u.startsWith(canonicalOrigin+'/en/projects/'));
 assert.equal(projectUrls.length,11,'Missing or unexpected public project pages');
+const expertisePaths = ['ai-engineer','data-scientist','ai-architect','machine-learning-engineer','full-stack-developer'].map(slug=>'/en/'+slug);
+for(const path of expertisePaths) assert.ok(urls.includes(canonicalOrigin+path),'Expertise missing from sitemap: '+path);
 const titles = new Set();
 for(const url of urls){
   assert.ok(url.startsWith(canonicalOrigin+'/en'),'Unexpected sitemap origin or locale');
@@ -55,6 +57,19 @@ for(const url of urls){
     assert.match(main,/<h1\b[^>]*>About Thanuka Ellepola<\/h1>/i,'Biography heading missing');
     assert.match(html,/"@type":"ProfilePage"/,'Biography lacks profile structured data');
     assert.match(html,/"mainEntity":\{"@id":"https:\/\/thanukaellepola\.com\/en#person"\}/,'Profile must identify the portfolio owner');
+  }
+  if(path==='/en'||path==='/en/about'){
+    for(const rolePath of expertisePaths) assert.ok(tags(markup,'a').some(t=>attr(t,'href')===rolePath),'Missing expertise navigation: '+rolePath);
+  }
+  if(expertisePaths.includes(path)){
+    assert.match(main,/Technical focus/);
+    assert.match(main,/Selected project evidence/);
+    assert.match(main,/Technical articles/);
+    assert.match(main,/Sri Lanka/);
+    const links=tags(main,'a').map(t=>attr(t,'href'));
+    assert.ok(new Set(links.filter(h=>h?.startsWith('/en/projects/'))).size>=3,path+' lacks project evidence links');
+    assert.ok(new Set(links.filter(h=>h?.startsWith('/en/blog/'))).size>=3,path+' lacks article links');
+    for(const href of links.filter(h=>h?.startsWith('/en/projects/')||h?.startsWith('/en/blog/'))) assert.ok(urls.includes(canonicalOrigin+href),'Expertise page links to a non-public URL: '+href);
   }
   if(path==='/en/projects'){
     for(const url of projectUrls) assert.ok(tags(markup,'a').some(t=>attr(t,'href')===new URL(url).pathname),'Missing link to '+url);
