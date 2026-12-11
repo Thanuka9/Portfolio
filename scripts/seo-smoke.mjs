@@ -24,6 +24,8 @@ assert.equal(new Set(urls).size,urls.length,'Duplicate sitemap entries');
 assert.ok(urls.length>=22,'Expected at least 22 public pages and articles');
 assert.ok(!urls.some(u=>u.endsWith('/privacy')),'Noindex page in sitemap');
 assert.ok(urls.includes(canonicalOrigin+'/en/about'),'Biography missing from sitemap');
+const projectUrls = urls.filter(u=>u.startsWith(canonicalOrigin+'/en/projects/'));
+assert.equal(projectUrls.length,11,'Missing or unexpected public project pages');
 const titles = new Set();
 for(const url of urls){
   assert.ok(url.startsWith(canonicalOrigin+'/en'),'Unexpected sitemap origin or locale');
@@ -34,6 +36,7 @@ for(const url of urls){
   const title=html.match(/<title>(.*?)<\/title>/is)?.[1];
   assert.ok(title && !titles.has(title),path+' missing or duplicated title');
   titles.add(title);
+  assert.ok((title.match(/Thanuka Ellepola/gi)||[]).length <= 1,path+' repeated personal name in title');
   const meta=tags(html,'meta');
   assert.ok(meta.some(t=>attr(t,'name')==='description'&&attr(t,'content')),path+' lacks description');
   assert.ok(!meta.some(t=>['robots','googlebot'].includes(attr(t,'name'))&&/noindex/i.test(attr(t,'content')||'')),path+' unexpectedly noindex');
@@ -50,7 +53,18 @@ for(const url of urls){
   }
   if(path==='/en/about'){
     assert.match(main,/<h1\b[^>]*>About Thanuka Ellepola<\/h1>/i,'Biography heading missing');
-    assert.match(html,/"@type":"AboutPage"/,'Biography lacks structured data');
+    assert.match(html,/"@type":"ProfilePage"/,'Biography lacks profile structured data');
+    assert.match(html,/"mainEntity":\{"@id":"https:\/\/thanukaellepola\.com\/en#person"\}/,'Profile must identify the portfolio owner');
+  }
+  if(path==='/en/projects'){
+    for(const url of projectUrls) assert.ok(tags(markup,'a').some(t=>attr(t,'href')===new URL(url).pathname),'Missing link to '+url);
+    assert.ok(!/Impacts\.\s*Impacts\./i.test(main),'Repeated project heading');
+  }
+  if(path.startsWith('/en/projects/')){
+    assert.match(main,/The challenge/);
+    assert.match(main,/The solution/);
+    assert.match(main,/Reported impact/);
+    assert.match(html,/"@type":"CreativeWork"/);
   }
   if(path.startsWith('/en/blog/')){
     assert.match(html,/"@type":"BlogPosting"/,path+' lacks article structured data');
@@ -69,5 +83,14 @@ assert.ok(tags(privacy,'meta').some(t=>attr(t,'name')==='robots'&&/noindex/i.tes
 for(const slug of ['financial-sector-risk-analytics-pipeline','reproducible-macroeconomic-forecasting']){
   const res=await fetch(origin+'/en/blog/'+slug,{redirect:'manual'});
   assert.equal(res.status,404,'Blocked article exposed: '+slug);
+}
+const missingProject = await fetch(origin+'/en/projects/not-a-real-project',{redirect:'manual'});
+assert.equal(missingProject.status,404,'Unknown case study must return 404');
+if(process.env.SEO_LEGACY_CHECK==='1'){
+  for(const host of ['thanukaellepola.careers','www.thanukaellepola.careers']){
+    const res=await fetch('https://'+host+'/en/projects',{redirect:'manual'});
+    assert.ok([301,308].includes(res.status),'Missing permanent redirect: '+host);
+    assert.equal(res.headers.get('location'),canonicalOrigin+'/en/projects');
+  }
 }
 console.log('SEO smoke checks passed for '+urls.length+' URLs and '+agents.length+' crawler identities.');
