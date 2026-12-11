@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 
 import { BLOG_SLUGS } from '@/lib/public-article-slugs';
+import { PUBLIC_PROJECTS } from '@/lib/public-projects';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://thanukaellepola.com';
@@ -69,5 +70,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...pages, ...blogArticles];
+  const projectPages: MetadataRoute.Sitemap = PUBLIC_PROJECTS.map(({ slug }) => ({
+    url: `${baseUrl}/en/projects/${slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  return [...pages, ...blogArticles, ...projectPages];
 }

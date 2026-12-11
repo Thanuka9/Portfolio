@@ -34,7 +34,7 @@
     "ctaView": "View Case Studies"
   },
   "Stats": {
-    "accLabel": "Predictive Accuracy",
+    "accLabel": "R² Score",
     "effLabel": "Manual Effort Reduction",
     "dataLabel": "Data Points Processed",
     "projLabel": "Successful Projects"
@@ -43,7 +43,7 @@
     "aiTitle": "AI & Autonomous Agents",
     "aiDesc": "Architecting multi-agent systems and RAG pipelines that reason, execute, and scale with enterprise-grade reliability.",
     "intelTitle": "Intelligence & Analytics",
-    "intelDesc": "Engineering predictive kernels and ML pipelines with R² > 0.90 accuracy, turning fragmented data into strategic foresight.",
+    "intelDesc": "Engineering predictive kernels and ML pipelines with an R² score above 0.90, turning fragmented data into strategic foresight.",
     "entTitle": "Enterprise Solutions",
     "entDesc": "Designing high-security, full-stack platforms with hybrid SQL/NoSQL architectures and low-latency performance."
   },
@@ -103,7 +103,7 @@
     "missionBriefing": {
       "title": "Mission Briefing",
       "p1": "The AI Labs are high-fidelity environments where I test and demonstrate the integration of cutting-edge AI research into production-ready enterprise systems. This isn't just code—it's a demonstration of reliability, security, and strategic value.",
-      "p2": "What I Do: I architect systems that don't just 'use' AI, but orchestrate it. From RAG pipelines that ground LLMs in enterprise truth to predictive kernels that forecast financial outcomes with R² > 0.90 accuracy."
+      "p2": "What I Do: I architect systems that don't just 'use' AI, but orchestrate it. From RAG pipelines that ground LLMs in enterprise truth to predictive kernels that forecast financial outcomes with an R² score above 0.90."
     },
     "metrics": {
       "latency": "End-to-End Latency",
@@ -162,7 +162,7 @@
     }
   },
   "CaseStudies": {
-    "pageTitle": "Strategic Impacts.",
+    "pageTitle": "Strategic",
     "pageSubtitle": "Case studies in AI engineering, data science, and enterprise architecture—focused on solving complex business bottlenecks.",
     "p1": {
       "title": "AI Job Hunter: Autonomous Talent Acquisition System",
@@ -178,7 +178,7 @@
       "summary": "Leveraging ML to forecast payment behaviors in RCM, achieving R² > 0.90 for financial prioritization.",
       "challenge": "Healthcare revenue cycles are often reactive. Organizations struggle with delayed payments and high denial rates because they can't predict which claims are at risk.",
       "solution": "Developed a proactive framework using Random Forest and Neural Networks on a 3-year dataset (~28k records). Leveraging ML to forecast payment behaviors in RCM, achieving R² > 0.90 for financial prioritization.",
-      "impact": "Enhanced financial predictability for large-scale healthcare providers and achieved R² > 0.90 accuracy."
+      "impact": "Enhanced financial predictability for large-scale healthcare providers and achieved an R² score above 0.90."
     },
     "p3": {
       "title": "RevOps AI: Autonomous Data Auditing Platform",

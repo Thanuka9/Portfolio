@@ -33,6 +33,13 @@ const nextConfig: NextConfig = {
   eslint: { ignoreDuringBuilds: false },
   async redirects() {
     return [
+      // Effective only when these legacy hosts reach this deployment.
+      ...['thanukaellepola.careers', 'www.thanukaellepola.careers'].map((host) => ({
+        source: '/:path*',
+        has: [{ type: 'host' as const, value: host.split('.').join('[.]') }],
+        destination: 'https://thanukaellepola.com/:path*',
+        permanent: true,
+      })),
       {
         source: '/privacy-policy',
         destination: '/privacy',
