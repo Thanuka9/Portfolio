@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
         destination: 'https://thanukaellepola.com/:path*',
         permanent: true,
       })),
+      // Single English locale: consolidate homepage signals on the canonical /en URL.
+      { source: '/', destination: '/en', permanent: true },
       {
         source: '/privacy-policy',
         destination: '/privacy',

@@ -80,7 +80,8 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
                       width={200}
                       height={200}
                       className="relative rounded-[2.5rem] border-2 border-primary/20 object-cover shadow-3xl grayscale hover:grayscale-0 transition-all duration-700 group-hover:scale-[1.05]"
-                      priority
+                      sizes="(min-width: 1024px) 200px, 160px"
+                      loading="lazy"
                     />
                   </div>
                   

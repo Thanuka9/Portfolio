@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { pageMetadata, siteUrl } from '@/lib/page-metadata';
 import { BLOG_SLUGS } from '@/lib/public-article-slugs';
+import { EXPERTISE } from '@/lib/public-expertise';
 import { ArrowLeft, Calendar, Clock, User, Tag, Sparkles, AlertCircle, Quote, Github } from 'lucide-react';
 import { Link, routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
@@ -1347,6 +1348,16 @@ export default async function BlogPostPage({ params }: PageProps) {
           ))}
         </div>
 
+        {EXPERTISE.some(role => role.articles.some(ref => ref.slug === slug)) && (
+          <section className="space-y-4 border-t border-primary/10 pt-8" aria-labelledby="related-expertise">
+            <h2 id="related-expertise" className="text-2xl font-black font-headline">Related professional expertise</h2>
+            <ul className="flex flex-wrap gap-3">
+              {EXPERTISE.filter(role => role.articles.some(ref => ref.slug === slug)).map(role => (
+                <li key={role.slug}><Link href={'/' + role.slug} className="inline-block glass-panel rounded-xl px-4 py-3 font-bold text-primary hover:underline">{role.title}</Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
         {/* Footer Navigation */}
         <footer className="pt-12 border-t border-primary/5 flex items-center justify-between">
           <Link href="/blog" className="inline-flex items-center gap-2 text-primary hover:underline font-bold group">
