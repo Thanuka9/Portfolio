@@ -31,6 +31,14 @@ Weekly: compare rolling 28-day and previous 28-day Search Console data by query 
 - Position 11–30 on a meaningful query: strengthen the best matching page with genuine evidence and contextual links.
 - Top 10: confirm sustained impressions and relevant organic visits, not a single personalized result.
 
+## Execution log — December 12, 2026
+- Sitemap submitted successfully in Search Console (38 discovered URLs, user screenshot); user reports submitting indexing requests for homepage and all five expertise hubs. Actual indexing remains subject to Google recrawl.
+- Production smoke tests passed Dec 11 for 38 URLs and five crawler identities; no new application-code changes are needed for these checks. https://github.com/Thanuka9/Portfolio/actions/runs/48714819499
+- Owned repository documentation links verified: Job Hunter to AI engineering; Sustainable Vision to ML engineering; Portfolio README to all three core hubs; ReviewRadar to its case study, data science hub and technical article; Kapruka Flow to its MCP technical article. These are not independent referring domains.
+- First outreach prospects (no messages sent): AI Tinkerers Colombo (https://colombo.aitinkerers.org/), Agentic AI Foundation Sri Lanka (https://aaifsl.org/), Colombo AI Conclave (https://aiconclave.lk/). Check current speaker call eligibility and propose a reproducible Kapruka Flow demonstration or a technical model-evaluation talk. No claimed affiliation, award or endorsement.
+- Proposed talk: 'Building a multilingual MCP shopping agent with deterministic budget constraints'. Demonstrate intent parsing, cart planning and visible tool calls using public project code and synthetic inputs. Seek an editorial project link only where useful to attendees; obtain user approval before outreach.
+- Search Console final query/page rows for Nov 12–Dec 9 report no professional role terms; volume, localized rankings and independent backlink counts not established. No paid rank or keyword checks initiated.
+
 ## Technical release controls
 Branch, typecheck, build, SEO smoke checks and live rollout verification before claiming success. Preserve existing functionality and privacy restrictions. Old .careers redirect configuration exists but DNS/ownership remains external; do not alter records without access. Mobile decorative animations are a separate optimization, not a ranking guarantee.
 
