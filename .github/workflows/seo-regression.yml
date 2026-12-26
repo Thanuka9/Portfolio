@@ -30,4 +30,4 @@ jobs:
             if curl -fsS http://localhost:3000/robots.txt >/dev/null; then break; fi
             sleep 1
           done
-          node scripts/seo-smoke.mjs
+          SEO_EVIDENCE_CHECK=1 node scripts/seo-smoke.mjs

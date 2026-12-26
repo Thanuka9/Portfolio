@@ -6,7 +6,8 @@ import { EXPERTISE } from '@/lib/public-expertise';
 import { ArrowLeft, Calendar, Clock, User, Tag, Sparkles, AlertCircle, Quote, Github } from 'lucide-react';
 import { Link, routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
-import { ArticleChart, type ArticleChartSpec } from '@/components/blog/article-chart';
+import { DeferredArticleChart } from '@/components/blog/deferred-article-chart';
+import type { ArticleChartSpec } from '@/components/blog/article-chart';
 import {
   ArticleStats,
   ArticleTable,
@@ -114,11 +115,11 @@ async function queryExpanderNode(state: AgentState) {
     ]
   },
   'healthcare-rcm-payment-prediction': {
-    title: 'Machine Learning for Future Payment Prediction in Healthcare Revenue Cycle Management',
+    title: 'Machine Learning for Healthcare Revenue Forecasting: Payment Prediction',
     category: 'Data Science',
     date: 'April 29, 2026',
     readTime: '8 min read',
-    summary: 'A focused industry research paper on transaction-level payment prediction in healthcare Revenue Cycle Management (RCM) comparing Linear Regression, Decision Trees, Random Forests, and Neural Networks on a chronological hold-out evaluation.',
+    summary: 'Four machine learning models compared for 90-day healthcare payment prediction. See the chronological test results, why aggregate revenue forecasting underperformed, and the limitations for RCM teams.',
     sections: [
       {
         heading: 'Executive Summary',
@@ -136,19 +137,19 @@ async function queryExpanderNode(state: AgentState) {
       {
         heading: 'Choosing the right prediction target',
         paragraphs: [
-          'The most important finding in this study is not which model won. It is that two of the three framings of the problem were not worth deploying at all.',
-          'The same underlying dataset supports three plausible questions: how much of this specific bill will be paid, how will this provider perform overall, and what will total revenue be next period. Only the first is predictable to a useful standard. Aggregating away from the transaction destroys the very features — payer type, days since billing, prior payment history — that carry the signal.'
+          'The central finding is that healthcare revenue forecasting and predicting an individual bill are different problems. The reported test results support further evaluation of transaction-level payment prediction, not deployment of an aggregate revenue model.',
+          'The same underlying dataset supports three plausible questions: how much of this specific bill will be paid, how will this provider perform overall, and what will total revenue be next period. In this study only the first had strong test-set fit. Aggregation may discard useful transaction-level information such as payer type, days since billing and prior payment history; the results do not establish why every aggregate model would underperform.'
         ],
         table: {
-          title: 'Explanatory power collapses as the prediction target aggregates',
-          headers: ['Prediction scenario', 'Granularity', 'Test R²', 'Deployable'],
+          title: 'Reported test-set fit by prediction target',
+          headers: ['Prediction scenario', 'Granularity', 'Test R²', 'Interpretation'],
           rows: [
-            ['Future Payment Prediction', 'Per transaction', '0.9191', 'Yes'],
-            ['Provider-level prediction', 'Per provider', '0.2934', 'No'],
-            ['Aggregate revenue forecasting', 'Per period', '0.1246', 'No']
+            ['Future Payment Prediction', 'Per transaction', '0.9191', 'Promising in study'],
+            ['Provider-level prediction', 'Per provider', '0.2934', 'Weak fit'],
+            ['Aggregate revenue forecasting', 'Per period', '0.1246', 'Weak fit']
           ],
           numeric: true,
-          caption: 'Reported test-set results across the three scenarios explored in the study. The transaction-level framing is roughly three times more explanatory than the provider-level one and seven times more than aggregate forecasting.'
+          caption: 'Reported test-set results for three different targets. These scores are not directly interchangeable measures of business value or evidence of production readiness.'
         },
         callout: 'Before comparing models, compare framings. A mediocre model on the right target beats a tuned model on the wrong one, and no amount of hyperparameter search recovers signal that aggregation has already destroyed.'
       },
@@ -170,8 +171,8 @@ async function queryExpanderNode(state: AgentState) {
       {
         heading: 'Data and Methodological Framework',
         paragraphs: [
-          'The study used retrospective financial records from a medium-sized healthcare system spanning 2022–2024. The transaction-level Future Payment Prediction scenario retained over 28,000 usable records after preprocessing. All Protected Health Information (PHI) was removed in line with HIPAA Safe Harbor expectations, which requires the removal of 18 categories of identifiers to protect patient privacy.',
-          'The prediction target is the fraction of each bill expected to be paid within 90 days of billing, making the task a transaction-level regression problem on a bounded, normalized target. Features include: total charges, payments made so far, days since billing, payer type, prior payment history, service type, and whether the account was insured or self-pay. To evaluate performance reliably and avoid look-ahead leakage, the data were split chronologically into an 80% training set and a 20% hold-out evaluation set.'
+          'The study used retrospective financial records from a medium-sized healthcare system spanning 2022–2024. The transaction-level Future Payment Prediction scenario retained over 28,000 usable records after preprocessing. The study describes the data as de-identified; no patient records are published in this article. The underlying dataset is not available here for independent reproduction.',
+          'The prediction target is the fraction of each bill expected to be paid within 90 days of billing, making the task a transaction-level regression problem on a bounded, normalized target. Features include: total charges, payments made so far, days since billing, payer type, prior payment history, service type, and whether the account was insured or self-pay. The data were split chronologically into an 80% training set and a 20% hold-out evaluation set to reduce look-ahead risk. A chronological split alone does not establish that every feature was available at prediction time.'
         ],
         code: {
           language: 'python',
@@ -219,7 +220,7 @@ neural_network_params = {
       {
         heading: 'R² and MAE disagree, and the disagreement matters',
         paragraphs: [
-          'Ranking by R² and ranking by mean absolute error produce different winners. The neural network explains the most variance, but the random forest is meaningfully more accurate on the average individual account — its MAE is roughly 58% of the network\'s.',
+          'Ranking by R² and ranking by mean absolute error produce different winners. The neural network explains the most variance, but the random forest is meaningfully more accurate on the average individual account — its MAE is roughly 58% lower than the network\'s.',
           'For a collections queue, MAE is the metric that maps onto the job. A specialist works one account at a time, so per-account error is what they experience. R² describes how well the model tracks the overall spread, which is a reporting concern rather than an operational one. This is why the paper recommends Random Forest for deployment despite the network posting the headline number.'
         ],
         chart: {
@@ -245,6 +246,25 @@ neural_network_params = {
           'A scatter plot of predicted versus actual payments shows that large-balance accounts remain a difficult edge case. Normalized metrics stay strong because the target is a bounded fraction, but the same fractional error on a large balance translates into a much larger raw-dollar deviation.',
           'A production system should therefore never rank on predicted propensity alone. Combining propensity with claim size flags high-value outliers for senior specialist review, which keeps the model useful where it is reliable and keeps humans in the loop where it is not.'
         ]
+      },
+      {
+        heading: 'How to validate a predictive payment model before deployment',
+        paragraphs: [
+          'Choose a prediction timestamp before constructing each input row. Recompute payments made so far, age and prior payer history using only information available at that timestamp; then evaluate the payment fraction observed after the specified 90-day window. Exclude or separately evaluate accounts whose outcome window has not closed.',
+          'Compare the model against simple baselines, including a historical payer-average payment fraction. Report both MAE on the normalized payment fraction and absolute monetary error for high-value accounts. Check calibration and error by payer, facility and account size, and repeat on a later time period.',
+          'These are recommended validation steps, not additional tests claimed for the original study. The historical results do not establish prospective performance, causal effects on collections, or aggregate cash-flow accuracy. A privacy-preserving external validation and monitored pilot would be needed before use.'
+        ],
+        table: {
+          title: 'Validation checklist',
+          headers: ['Check', 'Why it matters'],
+          rows: [
+            ['Point-in-time features', 'Prevent future payment information entering the predictors'],
+            ['Chronological hold-out and mature outcomes', 'Evaluate on genuinely later records with observable targets'],
+            ['Normalized and currency-denominated error', 'Identify errors hidden by payment-fraction metrics'],
+            ['Drift and subgroup checks', 'Detect performance changes across payers, facilities and periods']
+          ],
+          caption: 'Recommended checks for future validation; not findings from the original study.'
+        }
       },
       {
         heading: 'Ethical Deployment & Continuous Auditing',
@@ -1232,7 +1252,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto py-24 px-6 lg:px-8 animate-reveal">
+    <div className="max-w-4xl mx-auto py-12 lg:py-24 px-2 sm:px-6 lg:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       {/* Back Button */}
       <Link href="/blog" className="inline-flex items-center gap-2 text-primary hover:underline mb-12 font-bold group">
@@ -1304,7 +1324,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
               {section.stats && <ArticleStats stats={section.stats} />}
 
-              {section.chart && <ArticleChart spec={section.chart} />}
+              {section.chart && <DeferredArticleChart spec={section.chart} />}
 
               {section.table && <ArticleTable spec={section.table} />}
 
@@ -1347,6 +1367,14 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           ))}
         </div>
+
+        {slug === 'healthcare-rcm-payment-prediction' && (
+          <section className="space-y-3 border-t border-primary/10 pt-8">
+            <h2 className="text-2xl font-black font-headline">Healthcare payment forecasting case study</h2>
+            <p className="text-muted-foreground">See how the research translates into a proposed operational workflow, and explore the wider data science portfolio.</p>
+            <Link href="/projects/healthcare-payment-forecasting" className="text-primary font-bold hover:underline">Predictive payment models: project methodology and results</Link>
+          </section>
+        )}
 
         {EXPERTISE.some(role => role.articles.some(ref => ref.slug === slug)) && (
           <section className="space-y-4 border-t border-primary/10 pt-8" aria-labelledby="related-expertise">

@@ -65,6 +65,30 @@ export default async function ProjectDetailPage({ params }: Props) {
             <p className="leading-relaxed text-muted-foreground">{body}</p>
           </section>
         ))}
+        {project.slug === 'healthcare-payment-forecasting' && (
+          <section className="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+            <h2 className="text-2xl font-black font-headline">Predictive payment model results</h2>
+            <p className="text-muted-foreground">The target was the fraction of an individual bill paid within 90 days. The table reports the chronological hold-out metrics from the original study, not future production performance.</p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left tabular-nums">
+                <caption className="sr-only">Reported model comparison on the transaction-level target</caption>
+                <thead><tr className="border-b border-primary/20"><th scope="col" className="py-3 pr-3">Model</th><th scope="col" className="py-3 pr-3">R²</th><th scope="col" className="py-3">MAE</th></tr></thead>
+                <tbody>
+                  {[
+                    ['Linear Regression', '0.7409', '0.0060243'],
+                    ['Decision Tree', '0.8929', '0.0019225'],
+                    ['Random Forest', '0.9102', '0.0016033'],
+                    ['Neural Network', '0.9191', '0.0037950'],
+                  ].map(([model, r2, mae]) => (
+                    <tr key={model} className="border-b border-primary/10"><th scope="row" className="py-3 pr-3 font-medium">{model}</th><td className="py-3 pr-3">{r2}</td><td className="py-3">{mae}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-muted-foreground">The neural network had the strongest fit; Random Forest had the lowest normalized absolute error. Separately, provider-level prediction achieved R² = 0.2934 and aggregate revenue forecasting R² = 0.1246. A proposed collections workflow would require prospective validation, point-in-time features, currency-denominated errors and a human review process. The underlying records are not publicly available.</p>
+            <Link href="/blog/healthcare-rcm-payment-prediction" className="inline-block text-primary font-bold hover:underline">Read the complete machine learning study and validation limitations</Link>
+          </section>
+        )}
         <section className="glass-panel rounded-3xl p-8 space-y-4">
           <h2 className="text-2xl font-black font-headline">Technology stack</h2>
           <ul className="flex flex-wrap gap-3">{project.tags.map((tag) => <li key={tag} className="rounded-xl border border-primary/20 px-4 py-2 text-sm">{tag}</li>)}</ul>

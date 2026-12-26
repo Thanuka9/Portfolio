@@ -175,10 +175,10 @@
     "p2": {
       "title": "Predictive Analytics for Healthcare Payment Forecasting",
       "role": "Lead Data Scientist / Researcher",
-      "summary": "Leveraging ML to forecast payment behaviors in RCM, achieving R² > 0.90 for financial prioritization.",
+      "summary": "Comparing four predictive payment models on historical healthcare RCM records to estimate the fraction of each bill paid within 90 days.",
       "challenge": "Healthcare revenue cycles are often reactive. Organizations struggle with delayed payments and high denial rates because they can't predict which claims are at risk.",
-      "solution": "Developed a proactive framework using Random Forest and Neural Networks on a 3-year dataset (~28k records). Leveraging ML to forecast payment behaviors in RCM, achieving R² > 0.90 for financial prioritization.",
-      "impact": "Enhanced financial predictability for large-scale healthcare providers and achieved an R² score above 0.90."
+      "solution": "Compared Linear Regression, Decision Tree, Random Forest and Neural Network models on more than 28,000 preprocessed records from 2022–2024 using a chronological 80/20 hold-out.",
+      "impact": "The reported transaction-level neural network achieved R² = 0.9191; Random Forest achieved the lowest MAE (0.0016033). Aggregate revenue forecasting had much weaker fit (R² = 0.1246). Prospective validation is needed before deployment."
     },
     "p3": {
       "title": "RevOps AI: Autonomous Data Auditing Platform",

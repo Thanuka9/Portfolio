@@ -170,8 +170,8 @@ function localRAG(userMsg: string): string | null {
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
-export function AIChatbox() {
-  const [isOpen, setIsOpen] = useState(false);
+export function AIChatbox({ initialOpen = false }: { initialOpen?: boolean }) {
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
@@ -429,7 +429,7 @@ export function AIChatbox() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 24 }}
             transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-            className="fixed bottom-28 right-4 sm:right-8 w-[min(420px,calc(100vw-2rem))] h-[600px] bg-background/98 backdrop-blur-3xl border border-primary/15 rounded-[2rem] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.6)] z-[100] flex flex-col overflow-hidden"
+            className="fixed bottom-28 right-4 sm:right-8 w-[min(420px,calc(100vw-2rem))] h-[min(600px,calc(100dvh-8rem))] bg-background/98 backdrop-blur-3xl border border-primary/15 rounded-[2rem] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.6)] z-[100] flex flex-col overflow-hidden"
             style={{ boxShadow: '0 0 0 1px hsl(var(--primary)/0.08), 0 32px 64px -12px rgba(0,0,0,0.5)' }}
           >
             {/* Header */}
