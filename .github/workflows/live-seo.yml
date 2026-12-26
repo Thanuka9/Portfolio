@@ -27,7 +27,7 @@ jobs:
       - name: Verify deployed public HTML after server rollout
         run: |
           for i in $(seq 1 15); do
-            if SEO_TEST_ORIGIN=https://thanukaellepola.com node scripts/seo-smoke.mjs; then exit 0; fi
+            if SEO_TEST_ORIGIN=https://thanukaellepola.com SEO_EVIDENCE_CHECK=1 node scripts/seo-smoke.mjs; then exit 0; fi
             sleep 20
           done
           exit 1

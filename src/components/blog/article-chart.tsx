@@ -13,7 +13,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { BarChart3, Info } from 'lucide-react';
 
 export interface ArticleChartSeries {
   key: string;
@@ -78,13 +77,9 @@ function ChartTooltip({ active, payload, label, unit }: any) {
   );
 }
 
-export function ArticleChart({ spec }: { spec: ArticleChartSpec }) {
+export function ArticlePlot({ spec }: { spec: ArticleChartSpec }) {
   const {
     type,
-    title,
-    caption,
-    source,
-    illustrative,
     xKey,
     data,
     series,
@@ -99,24 +94,6 @@ export function ArticleChart({ spec }: { spec: ArticleChartSpec }) {
   }));
 
   return (
-    <figure className="my-8 rounded-[2rem] glass-panel border-primary/10 p-6 lg:p-8 space-y-6 overflow-hidden">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center text-primary shrink-0">
-            <BarChart3 size={17} />
-          </div>
-          <h3 className="text-sm lg:text-base font-black tracking-tight text-foreground leading-snug">
-            {title}
-          </h3>
-        </div>
-        {illustrative && (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 text-[10px] font-black uppercase tracking-wider shrink-0">
-            <Info size={10} />
-            Illustrative
-          </span>
-        )}
-      </div>
-
       <div style={{ width: '100%', height }}>
         <ResponsiveContainer width="100%" height="100%">
           {type === 'bar' ? (
@@ -164,6 +141,7 @@ export function ArticleChart({ spec }: { spec: ArticleChartSpec }) {
                   fill={s.color}
                   radius={[6, 6, 0, 0]}
                   maxBarSize={54}
+                  isAnimationActive={false}
                 />
               ))}
             </BarChart>
@@ -213,6 +191,7 @@ export function ArticleChart({ spec }: { spec: ArticleChartSpec }) {
                   strokeWidth={2.5}
                   dot={{ r: 3, strokeWidth: 0, fill: s.color }}
                   activeDot={{ r: 5, strokeWidth: 0 }}
+                  isAnimationActive={false}
                 />
               ))}
             </LineChart>
@@ -220,20 +199,5 @@ export function ArticleChart({ spec }: { spec: ArticleChartSpec }) {
         </ResponsiveContainer>
       </div>
 
-      {(caption || source) && (
-        <figcaption className="space-y-2 pt-2 border-t border-primary/5">
-          {caption && (
-            <p className="text-xs text-muted-foreground font-medium leading-relaxed">
-              {caption}
-            </p>
-          )}
-          {source && (
-            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
-              Source — {source}
-            </p>
-          )}
-        </figcaption>
-      )}
-    </figure>
   );
 }

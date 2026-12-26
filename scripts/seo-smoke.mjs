@@ -84,6 +84,24 @@ for(const url of urls){
     assert.match(main,/Reported impact/);
     assert.match(html,/"@type":"CreativeWork"/);
   }
+  // Strict checks for new content run against a preview/local build. The live
+  // workflow enables these after the SEO rollout has been verified.
+  if(process.env.SEO_EVIDENCE_CHECK==='1'){
+    if(path==='/en/blog/healthcare-rcm-payment-prediction'){
+      assert.match(title,/Healthcare Revenue Forecasting/);
+      assert.match(main,/How to validate a predictive payment model before deployment/);
+      assert.ok(tags(main,'a').some(t=>attr(t,'href')==='/en/projects/healthcare-payment-forecasting'),'Missing reciprocal case-study link');
+      assert.match(main,/0\.0016033/);
+      assert.match(main,/0\.1246/);
+      assert.match(main,/chart data/,'Chart values must exist in server HTML');
+    }
+    if(path==='/en/projects/healthcare-payment-forecasting'){
+      assert.match(main,/Predictive payment model results/);
+      assert.match(main,/0\.9191/);
+      assert.match(main,/0\.1246/);
+      assert.ok(tags(main,'a').some(t=>attr(t,'href')==='/en/blog/healthcare-rcm-payment-prediction'),'Missing reciprocal article link');
+    }
+  }
   if(path.startsWith('/en/blog/')){
     assert.match(html,/"@type":"BlogPosting"/,path+' lacks article structured data');
     if(!path.endsWith('/monday-com-graphql-data-auditor')) {

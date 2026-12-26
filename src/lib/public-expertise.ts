@@ -6,12 +6,12 @@ export const EXPERTISE: readonly Expertise[] = [
     "label": "AI Engineer",
     "title": "AI Engineer in Sri Lanka",
     "description": "Explore Thanuka Ellepola’s AI engineering portfolio: autonomous agents, retrieval-augmented generation (RAG), MCP tools and real-time voice AI.",
-    "intro": "I build AI applications that connect models to tools, evidence and real workflows. My public engineering projects focus on agent orchestration, retrieval-augmented generation, multilingual intent parsing and interactive AI systems.",
+    "intro": "Based in Sri Lanka, I build AI applications that connect models to tools, evidence and real workflows. My public engineering projects focus on agent orchestration, retrieval-augmented generation, multilingual intent parsing and interactive AI systems.",
     "focus": "The engineering challenge is not merely generating a response: it is deciding what information to retrieve, which action to take and how to expose the result to the user.",
     "sections": [
       {
         "heading": "Agentic AI and grounded retrieval",
-        "body": "In Job Hunter, a LangChain-orchestrated workflow scores opportunities before applying, uses FAISS retrieval to supply career context and integrates Playwright for browser automation. The project illustrates how retrieval and action selection can be separated rather than asking a language model to act without evidence."
+        "body": "In Job Hunter, a LangChain-orchestrated workflow scores opportunities before applying, uses FAISS retrieval to supply career context and integrates Playwright for browser automation. The repository documents a FAISS-backed knowledge base that retrieves five relevant context chunks, a suitability-ranking stage and a separate application agent. The dashboard provides a retrieval simulator and tracks outcomes, while screenshots and JSONL interaction logs support review. These are mechanisms for grounding and traceability; they do not guarantee that every generated claim is correct."
       },
       {
         "heading": "Tool integration and multilingual intent",
@@ -70,12 +70,12 @@ export const EXPERTISE: readonly Expertise[] = [
     "label": "Data Scientist",
     "title": "Data Scientist in Sri Lanka",
     "description": "Thanuka Ellepola’s data science portfolio covers healthcare payment prediction, statistical validation, financial forecasting and consumer sentiment analytics.",
-    "intro": "My data science work combines statistical reasoning, predictive modelling and practical operational questions. My public projects draw on experience in healthcare revenue cycle management and independent analytics research.",
+    "intro": "Based in Sri Lanka, my data science work combines statistical reasoning, predictive modelling and practical operational questions. My public projects draw on experience in healthcare revenue cycle management and independent analytics research.",
     "focus": "A useful model needs a clearly defined target, a defensible validation method and results interpreted in the context of the decision it supports. A high score on its own is not a guarantee of future performance.",
     "sections": [
       {
         "heading": "Healthcare payment prediction",
-        "body": "My healthcare forecasting project uses Random Forest and Neural Networks on approximately 28,000 records spanning three years. The public case study reports an R² score above 0.90 for payment forecasting. R² describes regression fit rather than classification accuracy; the reported result should be interpreted within the documented study conditions."
+        "body": "My healthcare forecasting study compares four models on more than 28,000 preprocessed records from 2022–2024. On a chronological hold-out, the neural network reached R² = 0.9191 for the fraction of a bill paid within 90 days; Random Forest had the lowest MAE (0.0016033). Aggregate revenue forecasting had much weaker fit (R² = 0.1246). These are reported historical results, not a claim of production or external validation."
       },
       {
         "heading": "Financial forecasting and statistical validation",
@@ -103,7 +103,7 @@ export const EXPERTISE: readonly Expertise[] = [
     "articles": [
       {
         "slug": "healthcare-rcm-payment-prediction",
-        "title": "Machine learning for healthcare payment prediction"
+        "title": "Machine learning for healthcare revenue forecasting and payment prediction"
       },
       {
         "slug": "statistical-rigor-before-machine-learning",
@@ -254,7 +254,7 @@ export const EXPERTISE: readonly Expertise[] = [
   {
     "slug": "full-stack-developer",
     "label": "Full-Stack Developer",
-    "title": "Full-Stack Developer in Sri Lanka",
+    "title": "Full-Stack AI Developer in Sri Lanka",
     "description": "Explore Thanuka Ellepola’s full-stack development work: SaaS, Flask, FastAPI, React, Next.js, databases, authentication and workflow systems.",
     "intro": "My full-stack development portfolio covers web interfaces, application APIs, authentication, data storage and operational workflows. I build software around the problem it needs to solve, including applications that integrate AI as one part of the product.",
     "focus": "A complete application needs more than an attractive front end: it needs well-defined backend responsibilities, appropriate storage, access controls and a maintainable delivery process.",

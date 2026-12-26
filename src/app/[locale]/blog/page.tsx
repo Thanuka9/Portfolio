@@ -106,8 +106,8 @@ export default function BlogListingPage() {
     },
     {
       slug: 'healthcare-rcm-payment-prediction',
-      title: 'Machine Learning for Future Payment Prediction in Healthcare Revenue Cycle Management',
-      excerpt: 'An industry case study comparing Linear Regression, Decision Tree, Random Forest, and Neural Networks on transaction-level billing data to predict payment propensity.',
+      title: 'Machine Learning for Healthcare Revenue Forecasting: Payment Prediction',
+      excerpt: 'Four models compared for 90-day healthcare payment prediction, with chronological validation and a comparison against weaker aggregate revenue forecasting.',
       category: 'Data Science',
       date: 'April 29, 2026',
       readTime: '8 min read',
@@ -137,7 +137,7 @@ export default function BlogListingPage() {
   const regularPosts = posts.filter(p => !p.featured);
 
   return (
-    <div className="max-w-7xl mx-auto py-24 px-8 lg:px-12 animate-reveal">
+    <div className="max-w-7xl mx-auto py-12 lg:py-24 px-2 sm:px-8 lg:px-12">
       {/* Page Header */}
       <header className="space-y-6 max-w-3xl mb-16">
         <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel text-primary text-xs font-black tracking-wider uppercase">
