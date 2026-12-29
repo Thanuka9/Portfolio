@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { SITE_KNOWLEDGE } from '@/lib/knowledge-base';
 
@@ -87,11 +88,49 @@ Use ONLY the provided knowledge base chunks to answer. Do not fabricate projects
 
 ${buildKnowledgeContext()}`;
 
+const chatBodySchema = z.object({
+  messages: z.array(z.object({
+    role: z.enum(['user', 'model']),
+    parts: z.tuple([z.object({ text: z.string().trim().min(1).max(12000) })]),
+  })).min(1).max(21).superRefine((messages, ctx) => {
+    for (let i = 0; i < messages.length; i++) {
+      if (messages[i].role !== (i % 2 === 0 ? 'user' : 'model') ||
+          (messages[i].role === 'user' && messages[i].parts[0].text.length > 600)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Invalid chat history' });
+        return;
+      }
+    }
+    if (messages[messages.length - 1].role !== 'user') {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Final message must be from the user' });
+    }
+  }),
+});
+
+const MAX_BODY_BYTES = 256 * 1024;
+
 async function parseBody(req: NextRequest) {
-  const body = await req.json() as {
-    messages: Array<{ role: 'user' | 'model'; parts: Array<{ text: string }> }>;
-  };
-  return body;
+  // Read a bounded stream; Content-Length alone is not trustworthy.
+  const reader = req.body?.getReader();
+  if (!reader) throw new Error('Missing request body');
+  let size = 0;
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let raw = '';
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BODY_BYTES) {
+        await reader.cancel();
+        throw new Error('Request too large');
+      }
+      raw += decoder.decode(value, { stream: true });
+    }
+    raw += decoder.decode();
+    return chatBodySchema.parse(JSON.parse(raw));
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 async function callGemini(

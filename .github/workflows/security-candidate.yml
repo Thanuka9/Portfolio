@@ -1,0 +1,51 @@
+name: Security candidate validation
+on:
+  pull_request:
+    branches: [master]
+    paths: ['.github/workflows/security-candidate.yml', 'package.json', 'package-lock.json']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Audit committed dependency lockfile
+        run: |
+          npm audit --omit=dev --json > /tmp/prod.json || true
+          npm audit --json > /tmp/all.json || true
+          node -e 'for (const p of ["prod","all"]) {const a=require("/tmp/"+p+".json"); if(!a.metadata) throw Error("Audit failed"); console.log("AUDIT_"+p,JSON.stringify(a.metadata.vulnerabilities)); if(a.metadata.vulnerabilities.critical>0) throw Error("Critical vulnerabilities remain");}'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Test candidate HTML and chatbot validation
+        run: |
+          npm run start -- --port 3000 >/tmp/security-build.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/security-build.log' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:3000/robots.txt >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/seo-smoke.mjs
+          env -u GOOGLE_API_KEY node scripts/chat-security-smoke.mjs
+      - name: Ensure dependency manifests did not change during testing
+        run: git diff --exit-code -- package.json package-lock.json
+  live-seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify current live SEO release
+        run: SEO_TEST_ORIGIN=https://thanukaellepola.com node scripts/seo-smoke.mjs
